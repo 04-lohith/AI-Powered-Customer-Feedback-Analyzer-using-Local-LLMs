@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — FeedbackAI{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title">Analytics</h1>
+    <p class="page-subtitle">Real-time overview of customer feedback intelligence.</p>
+
+    <div class="stats-grid" id="stats-grid">
+        <div class="stat-card glass-card" id="stat-total">
+            <div class="stat-info">
+                <span class="stat-value" id="stat-total-value">—</span>
+                <span class="stat-label">Total Feedback</span>
+            </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-negative">
+            <div class="stat-info">
+                <span class="stat-value" id="stat-negative-value">—</span>
+                <span class="stat-label">Negative</span>
+            </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-top">
+            <div class="stat-info">
+                <span class="stat-value stat-value-sm" id="stat-top-value">—</span>
+                <span class="stat-label">Top Complaint</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="card glass-card chart-card" id="chart-sentiment-card">
+            <h3 class="card-title">Sentiment</h3>
+            <div class="chart-wrapper">
+                <canvas id="sentimentChart"></canvas>
+            </div>
+        </div>
+        <div class="card glass-card chart-card" id="chart-issues-card">
+            <h3 class="card-title">Issues</h3>
+            <div class="chart-wrapper">
+                <canvas id="issuesChart"></canvas>
+            </div>
+        </div>
+        <div class="card glass-card chart-card" id="chart-priority-card">
+            <h3 class="card-title">Priority</h3>
+            <div class="chart-wrapper">
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback — FeedbackAI{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Feedback <span class="gradient-text">Intelligence</span></h1>
+        <p class="hero-subtitle">Submit customer feedback and receive AI-powered business insights instantly.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card glass-card submit-card" id="submit-section">
+        <h2 class="card-title">Submit Feedback</h2>
+        <form method="POST" action="{{ url_for('analyze') }}" id="feedback-form">
+            <div class="form-group">
+                <label for="feedback-input" class="form-label">Customer Feedback</label>
+                <textarea
+                    name="feedback"
+                    id="feedback-input"
+                    class="form-textarea"
+                    rows="5"
+                    placeholder="e.g. The product arrived damaged and customer support didn't reply..."
+                    required
+                >{{ raw_text if raw_text else '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+                <span class="btn-text">Analyze Feedback</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </form>
+    </div>
+</section>
+
+{% if result %}
+<section class="section" id="result-section">
+    <div class="card glass-card result-card animate-in">
+        <h2 class="card-title">Analysis Result</h2>
+
+        <div class="result-grid">
+            <div class="result-item">
+                <span class="result-label">Sentiment</span>
+                <span class="badge badge-sentiment-{{ result.sentiment | lower }}" id="badge-sentiment">
+                    {{ result.sentiment }}
+                </span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Issue Type</span>
+                <span class="badge badge-issue" id="badge-issue">{{ result.issue_type }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Priority</span>
+                <span class="badge badge-priority-{{ result.priority | lower }}" id="badge-priority">
+                    {{ result.priority }}
+                </span>
+            </div>
+        </div>
+
+        <div class="result-details">
+            <div class="detail-block">
+                <h3 class="detail-title">Summary</h3>
+                <p class="detail-text" id="result-summary">{{ result.summary }}</p>
+            </div>
+            <div class="detail-block">
+                <h3 class="detail-title">Recommended Action</h3>
+                <p class="detail-text" id="result-action">{{ result.recommended_action }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const form = document.getElementById('feedback-form');
+    const btn = document.getElementById('submit-btn');
+    if (form) {
+        form.addEventListener('submit', () => {
+            btn.classList.add('loading');
+            btn.querySelector('.btn-text').textContent = 'Analyzing…';
+            btn.disabled = true;
+        });
+    }
+</script>
+{% endblock %}

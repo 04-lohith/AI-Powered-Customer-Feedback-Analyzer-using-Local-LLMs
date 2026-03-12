@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}History — FeedbackAI{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title">History</h1>
+    <p class="page-subtitle">All analysed customer feedback records.</p>
+
+    {% if entries %}
+    <div class="card glass-card history-card">
+        <div class="table-responsive">
+            <table class="data-table" id="history-table">
+                <thead>
+                    <tr>
+                        <th>Feedback</th>
+                        <th>Sentiment</th>
+                        <th>Issue</th>
+                        <th>Priority</th>
+                        <th>Summary</th>
+                        <th>Action</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in entries %}
+                    <tr class="table-row animate-in" style="animation-delay: {{ loop.index * 0.04 }}s">
+                        <td class="cell-feedback" title="{{ entry.text }}">{{ entry.text[:80] }}{% if entry.text|length > 80 %}…{% endif %}</td>
+                        <td>
+                            <span class="badge badge-sentiment-{{ entry.sentiment | lower }} badge-sm">
+                                {{ entry.sentiment }}
+                            </span>
+                        </td>
+                        <td><span class="badge badge-issue badge-sm">{{ entry.issue_type }}</span></td>
+                        <td>
+                            <span class="badge badge-priority-{{ entry.priority | lower }} badge-sm">
+                                {{ entry.priority }}
+                            </span>
+                        </td>
+                        <td class="cell-summary">{{ entry.summary[:100] }}{% if entry.summary|length > 100 %}…{% endif %}</td>
+                        <td class="cell-action">{{ entry.recommended_action[:100] }}{% if entry.recommended_action|length > 100 %}…{% endif %}</td>
+                        <td class="cell-date">{{ entry.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No Feedback Yet</h2>
+        <p>Submit your first customer feedback to see it here.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Submit Feedback →</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
